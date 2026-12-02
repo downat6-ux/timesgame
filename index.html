@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <title>곱셈 1분 챌린지</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">×</span>
+        <h1>곱셈 1분 챌린지</h1>
+      </div>
+      <p class="subtitle">60초 동안 얼마나 빠르게 풀 수 있을까요?</p>
+    </header>
+
+    <main class="card">
+      <!-- 1. 시작 화면 -->
+      <section id="start-screen" class="screen active" aria-labelledby="start-title">
+        <h2 id="start-title" class="sr-only">게임 설정 및 시작</h2>
+
+        <div class="best-record-banner">
+          <span class="record-label">현재 난이도 최고 기록</span>
+          <strong id="start-best-score" class="record-value">0개</strong>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">난이도 선택</label>
+          <div class="difficulty-grid" role="radiogroup" aria-label="난이도 선택">
+            <button type="button" class="diff-btn active" data-difficulty="easy" aria-pressed="true">
+              <span class="diff-title">기초 (구구단)</span>
+              <span class="diff-desc">2~9 × 2~9</span>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="medium" aria-pressed="false">
+              <span class="diff-title">보통</span>
+              <span class="diff-desc">11~29 × 2~9</span>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="hard" aria-pressed="false">
+              <span class="diff-title">어려움</span>
+              <span class="diff-desc">11~99 × 2~9</span>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="expert" aria-pressed="false">
+              <span class="diff-title">고수</span>
+              <span class="diff-desc">11~99 × 11~99</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group toggle-row">
+          <div class="toggle-info">
+            <span class="setting-label">정답 입력 시 바로 다음 문제로</span>
+            <span class="toggle-desc">엔터를 누르지 않아도 정답과 일치하면 즉시 채점됩니다</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="auto-submit-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button type="button" id="start-btn" class="primary-btn">
+          1분 도전 시작하기
+        </button>
+      </section>
+
+      <!-- 2. 플레이 화면 -->
+      <section id="play-screen" class="screen" aria-labelledby="play-title">
+        <h2 id="play-title" class="sr-only">문제 풀이 중</h2>
+
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">남은 시간</span>
+            <span id="timer-display" class="hud-value timer-value">60.0초</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">푼 문제</span>
+            <span id="score-display" class="hud-value score-value">0개</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">연속 정답</span>
+            <span id="streak-display" class="hud-value streak-value">0</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="time-progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="problem-stage">
+          <div id="feedback-badge" class="feedback-badge" aria-live="polite"></div>
+          <div id="problem-text" class="problem-text" aria-live="polite">
+            <span id="factor-a">7</span>
+            <span class="operator">×</span>
+            <span id="factor-b">8</span>
+            <span class="equals">=</span>
+          </div>
+
+          <form id="answer-form" class="answer-form" autocomplete="off">
+            <input
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              id="answer-input"
+              class="answer-input"
+              placeholder="?"
+              aria-label="정답 입력"
+            />
+            <div class="action-buttons">
+              <button type="submit" id="submit-btn" class="submit-btn">확인</button>
+              <button type="button" id="skip-btn" class="ghost-btn">건너뛰기</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 모바일/터치용 숫자 패드 -->
+        <div class="numpad" aria-label="숫자 키패드">
+          <button type="button" class="num-btn" data-num="1">1</button>
+          <button type="button" class="num-btn" data-num="2">2</button>
+          <button type="button" class="num-btn" data-num="3">3</button>
+          <button type="button" class="num-btn" data-num="4">4</button>
+          <button type="button" class="num-btn" data-num="5">5</button>
+          <button type="button" class="num-btn" data-num="6">6</button>
+          <button type="button" class="num-btn" data-num="7">7</button>
+          <button type="button" class="num-btn" data-num="8">8</button>
+          <button type="button" class="num-btn" data-num="9">9</button>
+          <button type="button" class="num-btn num-action" data-action="clear">C</button>
+          <button type="button" class="num-btn" data-num="0">0</button>
+          <button type="button" class="num-btn num-action" data-action="backspace">⌫</button>
+        </div>
+
+        <div class="play-footer">
+          <button type="button" id="quit-btn" class="text-btn">중단하고 처음으로</button>
+        </div>
+      </section>
+
+      <!-- 3. 결과 화면 -->
+      <section id="result-screen" class="screen" aria-labelledby="result-title">
+        <h2 id="result-title" class="result-heading">시간 종료!</h2>
+
+        <div class="hero-score">
+          <span class="hero-label">1분 동안 푼 문제</span>
+          <div class="hero-number-wrap">
+            <span id="final-score" class="hero-number">0</span>
+            <span class="hero-unit">개</span>
+          </div>
+          <span id="new-record-badge" class="new-record-badge hidden">신기록 달성!</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">정확도</span>
+            <strong id="stat-accuracy" class="stat-value">0%</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">오답 / 패스</span>
+            <strong id="stat-wrong" class="stat-value">0개</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">최고 연속 정답</span>
+            <strong id="stat-max-streak" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">문제당 평균</span>
+            <strong id="stat-avg-time" class="stat-value">-</strong>
+          </div>
+        </div>
+
+        <div class="history-section">
+          <div class="history-header">
+            <h3>풀이 기록</h3>
+            <span id="history-summary" class="history-summary"></span>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="retry-btn" class="primary-btn">다시 도전하기</button>
+          <button type="button" id="home-btn" class="secondary-btn">난이도 설정으로</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
